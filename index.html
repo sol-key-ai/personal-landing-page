@@ -1,169 +1,624 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>solkey.ai - Unlock your data's potential</title>
-    <link href="output.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        html {
-            scroll-padding-top: 6.5rem;
-        }
-        body { font-family: 'Inter', sans-serif; background: #0f172a; color: #e2e8f0; }
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            background-image: url('img/top-bg.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            filter: brightness(1.18) contrast(1.22) saturate(1.1);
-        }
-        body::after {
-            content: '';
-            position: fixed;
-            inset: 0;
-            z-index: 1;
-            background: rgba(15,23,42,0.32);
-        }
-        #unlock-instruction {
-            font-size: 2rem !important;
-            font-weight: 800 !important;
-            letter-spacing: 0.03em;
-            text-shadow: 0 2px 16px #0ea5e9, 0 1px 2px #000;
-            border-radius: 0 !important;
-            width: 100% !important;
-            background: rgba(30,41,59,0.40) !important;
-        }
-        @media (max-width: 600px) {
-            #unlock-instruction {
-                font-size: 1.1rem !important;
-            }
-        }
-        .gradient-logo-text {
-          background: linear-gradient(90deg, #0ea5e9 0%, #ec4899 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-          color: transparent;
-        }
-        .electric-border {
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 1px;
-          background: linear-gradient(90deg, #0ea5e9 0%, #ec4899 100%);
-          border-top-left-radius: 0;
-          border-top-right-radius: 0;
-          z-index: 2;
-          pointer-events: none;
-          animation: electric-move 2.5s linear infinite;
-        }
-        @keyframes electric-move {
-          0% { filter: brightness(1.2); }
-          50% { filter: brightness(1.5); }
-          100% { filter: brightness(1.2); }
-        }
-        .solkey-logo {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-weight: 800;
-          letter-spacing: 0.01em;
-          text-transform: uppercase;
-          font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-          background: none;
-          padding: 0 0.5rem;
-        }
-        .solkey-logo .logo-main {
-          background: linear-gradient(90deg, #0ea5e9 0%, #38bdf8 60%, #ec4899 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-          color: transparent;
-          font-weight: 900;
-          letter-spacing: 0.01em;
-        }
-        .solkey-logo .logo-dot {
-          color: #ec4899;
-          font-weight: 900;
-          margin: 0 0.05em;
-          font-size: 0.95em;
-        }
-        .solkey-logo .logo-ai {
-          color: #0ea5e9;
-          font-weight: 900;
-          letter-spacing: 0.01em;
-        }
-    </style>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JYQ5YRDPG1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-JYQ5YRDPG1');
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solomon Key — Data Architect &amp; Builder | solkey.ai</title>
+  <meta name="description" content="Solomon Key is a Data Architect for the State of Georgia with 20+ years of experience building statewide data platforms, alongside original builds like ZippyData, Ramble & Flow, Halluciweb 99, and Craft Night." />
+  <meta property="og:title" content="Solomon Key — Data Architect & Builder" />
+  <meta property="og:description" content="Twenty years of building statewide data systems—and a lifelong habit of asking how technology can actually help people." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://solkey.ai" />
+  <meta property="og:image" content="https://solkey.ai/img/top-bg.jpg" />
+
+  <!-- Fonts: Instrument Serif + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="modern.css" />
+
+  <!-- Google tag (gtag.js) preserved -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JYQ5YRDPG1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JYQ5YRDPG1');
+  </script>
 </head>
-<body>
-    <!-- Unlock overlay: covers everything except background -->
-    <div id="unlock-overlay" class="fixed inset-0 z-[10000] bg-transparent flex flex-col items-center justify-start cursor-pointer transition-all duration-600">
-      <span id="unlock-instruction" class="btn w-full bg-slate-900/40 hover:bg-slate-800/60 border border-sky-500/40 shadow-xl text-2xl md:text-4xl font-extrabold tracking-wide select-none pointer-events-none cursor-default transition-all duration-300 flex items-center justify-center mx-auto px-0 py-1 md:px-0 md:py-2 text-center rounded-none relative mt-0" style="margin-top:0; min-height:48px;">
-        <span class="electric-border"></span>
-        <span class="text-white text-2xl md:text-4xl font-extrabold tracking-wide text-center select-none drop-shadow-lg" style="text-shadow: 0 2px 8px rgba(0,0,0,0.32);">Unlock your data's potential.</span>
-      </span>
-      <span id="ripple-effect" class="absolute pointer-events-none"></span>
+<body id="top">
+
+<div id="website-scroll-viewport">
+  <div class="preview-jump-bar">
+    <span><strong>SOLKEY.AI // 2.0 PREVIEW</strong> — Scroll or jump to any section:</span>
+    <div class="jump-links">
+      <button onclick="document.getElementById('top').scrollIntoView({behavior:'smooth'})">00 Hero</button>
+      <button onclick="document.getElementById('thesis').scrollIntoView({behavior:'smooth'})">01 1995 Photo &amp; Index Card</button>
+      <button onclick="document.getElementById('lab').scrollIntoView({behavior:'smooth'})">02 Projects (ZippyData, Halluciweb, Ramble)</button>
+      <button onclick="document.getElementById('public-systems').scrollIntoView({behavior:'smooth'})">03 SCSC &amp; State Dashboards</button>
+      <button onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})">04 Bio &amp; Career</button>
     </div>
-    <script>
-    // Unlock overlay ripple and navigation logic
-    const overlay = document.getElementById('unlock-overlay');
-    const ripple = document.getElementById('ripple-effect');
-    let unlocked = false;
-    function showRipple(x, y) {
-      ripple.innerHTML = '';
-      const circle = document.createElement('span');
-      circle.style.position = 'fixed';
-      circle.style.left = (x - 200) + 'px';
-      circle.style.top = (y - 200) + 'px';
-      circle.style.width = '400px';
-      circle.style.height = '400px';
-      circle.style.borderRadius = '50%';
-      circle.style.background = 'radial-gradient(circle, #8b5cf6 0%, #0ea5e9 40%, transparent 80%)';
-      circle.style.opacity = '0.85';
-      circle.style.boxShadow = '0 0 64px 32px #8b5cf6, 0 0 128px 64px #0ea5e9, 0 0 0 0 #ec4899';
-      circle.style.transform = 'scale(0.1)';
-      circle.style.transition = 'transform 0.7s cubic-bezier(.4,0,.2,1), opacity 0.7s cubic-bezier(.4,0,.2,1)';
-      ripple.appendChild(circle);
-      setTimeout(() => {
-        circle.style.transform = 'scale(2.5)';
-        circle.style.opacity = '0';
-      }, 10);
-      setTimeout(() => {
-        ripple.innerHTML = '';
-      }, 800);
-    }
-    overlay.addEventListener('click', function(e) {
-      if (unlocked) return;
-      unlocked = true;
-      const x = e.clientX;
-      const y = e.clientY;
-      showRipple(x, y);
-      overlay.style.background = 'rgba(15,23,42,0.01)';
-      document.body.style.overflow = 'hidden';
-      setTimeout(() => {
-        overlay.style.transition = 'opacity 0.7s cubic-bezier(.4,0,.2,1)';
-        overlay.style.opacity = '0';
-      }, 400);
-      setTimeout(() => {
-        window.location.href = 'landing.html';
-      }, 900);
-    });
-    // Prevent scrolling while locked
-    document.body.style.overflow = 'hidden';
-    </script>
+  </div>
+
+
+  <!-- Subtle 3D Architectural Keyhole Wireframe Canvas -->
+  <canvas id="keyhole-webgl-canvas" aria-hidden="true"></canvas>
+
+  <!-- =====================================================================
+       NAVIGATION MASTHEAD
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-name">Solomon Key</span>
+        <span class="brand-spec">solkey.ai</span>
+      </a>
+
+      <button class="mobile-menu-toggle" id="mobile-nav-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        Menu
+      </button>
+
+      <ul class="nav-links" id="primary-nav-links">
+        <li><a href="#thesis">1995 &amp; Now</a></li>
+        <li><a href="#lab">Projects</a></li>
+        <li><a href="#public-systems">Public Work</a></li>
+        <li><a href="#experience">Background</a></li>
+        <li><a href="#contact" class="nav-cta">Say Hello</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         HERO SECTION (CLEAN, MINIMALIST & UNDERSTATED)
+         =================================================================== -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-manual-frame">
+          <div class="manual-meta-row">
+            <span class="manual-dot"></span>
+            <span>SOLOMON KEY &bull; DATA ARCHITECT &amp; BUILDER &bull; GEORGIA</span>
+          </div>
+
+          <h1 class="hero-headline">
+            Twenty years of building statewide <em>data architecture</em>—and a lifelong curiosity about how humans and machines think together.
+          </h1>
+
+          <p class="hero-lead">
+            By day, I’m a <strong>Data Architect</strong> for the State of Georgia—designing the cloud pipelines, data dictionaries, and analytics platforms behind statewide education, healthcare, and finance. I don’t just do this for work; I do it because I genuinely love solving problems and building things. After hours, that means fast open-data tools, voice-to-canvas AI workspaces, a generative 1999 Windows 98 mystery game, and a neighborhood craft night.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#lab" class="btn-manual-primary">
+              See What I’ve Been Building &rarr;
+            </a>
+            <a href="#thesis" class="btn-manual-secondary">
+              Read the 1995 Science Fair Story
+            </a>
+          </div>
+        </div>
+
+        <!-- Subtle Technical Manual Reference Strip -->
+        <div class="manual-spec-strip">
+          <div class="spec-cell">
+            <div class="spec-code">01 / ORIGIN</div>
+            <div class="spec-val">1995 Science Fair (“Brain Power Comes First”)</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-code">02 / DAY JOB</div>
+            <div class="spec-val">20+ Yrs Statewide Data &amp; Cloud Architecture</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-code">03 / FLAGSHIP APP</div>
+            <div class="spec-val"><a href="https://zippydata.app" target="_blank" rel="noopener" style="color: var(--accent-ochre); text-decoration: underline;">zippydata.app</a> &bull; Open Data Discovery</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-code">04 / LAB &amp; COMMUNITY</div>
+            <div class="spec-val">Halluciweb 99, Ramble &amp; Flow, Craft Night</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         1995 SCIENCE FAIR SECTION (TACTILE ANALOG PAPER, CLEAN PHOTO & 3x5 INDEX CARD)
+         =================================================================== -->
+    <section class="analog-paper-section" id="thesis">
+      <div class="container">
+        <div class="paper-header-row">
+          <span class="paper-fig-tag">ARCHIVE PLATE 1995 &mdash; 4TH GRADE SOCIAL SCIENCE FAIR</span>
+          <button type="button" class="aztec-stamp-btn" id="shirt-easter-egg-btn" title="Subtle nod to the 1995 Aztec-triangle shirt">
+            <svg width="36" height="10" viewBox="0 0 36 10" fill="none" aria-hidden="true">
+              <polygon points="1,9 6,1 11,9" stroke="#DF4B31" stroke-width="1.3"/>
+              <polygon points="13,9 18,1 23,9" fill="#D4942A" fill-opacity="0.75"/>
+              <polygon points="25,9 30,1 35,9" stroke="#3D8B7D" stroke-width="1.3"/>
+            </svg>
+            <span>FIG. 95-E: ’95 Shirt Motif</span>
+          </button>
+        </div>
+
+        <div class="analog-1995-grid">
+          <!-- Left: Mounted 1995 Kodak Glossy Print + Ruled 3x5 Index Card -->
+          <div>
+            <div class="kodak-photo-mount">
+              <div class="photo-canvas-wrap">
+                <img src="img/v2/1995-science-fair.jpg" alt="Solomon Key in 1995 standing with arms crossed in an Aztec-print shirt beside his 1st-place AI science fair board" />
+
+                <!-- 5 Tactile Numbered Callout Pins -->
+                <button type="button" class="analog-pin active" style="top: 19%; left: 42%;" data-pin="0" aria-label="Pin 1: The 1995 Question">1</button>
+                <button type="button" class="analog-pin" style="top: 49%; left: 43%;" data-pin="1" aria-label="Pin 2: Brain Power Comes First">2</button>
+                <button type="button" class="analog-pin" style="top: 66%; left: 48%;" data-pin="2" aria-label="Pin 3: Lotus Notes on Windows 3.1">3</button>
+                <button type="button" class="analog-pin" style="top: 15%; left: 71%;" data-pin="3" aria-label="Pin 4: 1st Place Blue Ribbon">4</button>
+                <button type="button" class="analog-pin" style="top: 58%; left: 88%;" data-pin="4" aria-label="Pin 5: The 1995 Shirt & Stance">5</button>
+              </div>
+
+              <div class="photo-margin-caption">
+                <span>“A proud moment &mdash; celebrated in peak ’90s fashion.”</span>
+                <span>CLICK PINS ①&ndash;⑤ FOR NOTES &darr;</span>
+              </div>
+            </div>
+
+            <!-- Realistic Ruled 3x5 Archival Index Card -->
+            <div class="ruled-index-card" aria-live="polite">
+              <div class="index-card-top">
+                <span id="card-note-title">FIELD NOTE 01/05 &mdash; THE 1995 QUESTION</span>
+                <span style="color: var(--ink-muted);">REF: 1995-AI</span>
+              </div>
+              <div class="index-card-body" id="card-note-body">
+                “How Should Artificial Intelligence Be Used to Enhance Our Society?” Asked in 1995, back when research meant pulling from a 1976 World Encyclopedia and library card catalogs. Less about silicon, more about what happens to people when machines start thinking.
+              </div>
+              <div class="index-card-nav">
+                <span>▲▼▲ ARCHIVAL INDEX CARD (3&times;5 RULED)</span>
+                <button type="button" class="index-next-btn" id="next-pin-btn">Next Detail (1/5) &rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Warm, Humorous, Grounded Personal Essay -->
+          <div class="paper-essay-body">
+            <h2 class="paper-essay-title">
+              “Brain Power Comes First” (And a Shirt That Deserves Its Own Ribbon)
+            </h2>
+
+            <p>
+              In the spring of 1995, I stood beside a black tri-fold poster board set up on our living room pool table in acid-wash jeans and a wildly ambitious half-black, half-gold Aztec-print shirt, arms crossed, ready for the fourth-grade social science fair. My question: <strong>“How Should Artificial Intelligence Be Used to Enhance Our Society?”</strong>
+            </p>
+
+            <p>
+              Right in the center of the board, I had taped a real power cord running from a desktop monitor directly into a hand-drawn human brain, above a thesis statement typed out in all caps: <strong>BRAIN POWER COMES FIRST.</strong> Underneath were survey bar charts I’d painstakingly printed on perforated dot-matrix paper using Lotus Notes on Windows 3.1, alongside notes pulled from our 1976 World Encyclopedia and library card catalogs.
+            </p>
+
+            <p>
+              It won first place. Honestly, looking at this photo thirty years later—past the bowl cut and peak ’90s fashion—I’m still a little proud of nine-year-old me. Not just for betting on AI a few decades early, but because the core thesis has held up through my entire career: <strong>generative AI is an amplifier for the human brain, and human judgment, clean context, and care are the whole point.</strong>
+            </p>
+
+            <div style="margin-top: 1.75rem; padding-top: 1.35rem; border-top: 1px solid var(--hairline-paper); display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+              <div>
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-vermilion); font-weight: 700; margin-bottom: 0.25rem;">01 / ARCHITECTURE FIRST</div>
+                <p style="font-size: 0.86rem; line-height: 1.55; margin: 0;">
+                  Whether it’s a statewide warehouse or a modern LLM workflow, an AI system is only as trustworthy as the data dictionary, lineage, and context underneath it.
+                </p>
+              </div>
+              <div>
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-sage); font-weight: 700; margin-bottom: 0.25rem;">02 / AN AMPLIFIER FOR HUMANS</div>
+                <p style="font-size: 0.86rem; line-height: 1.55; margin: 0;">
+                  AI multiplies whatever we bring to it. Good tools amplify human curiosity, creativity, and exploration—while keeping people firmly in the driver’s seat.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PROJECTS & EXPERIMENTS (REAL SCREENSHOTS & CLEAN CONCEPT NOTES)
+         =================================================================== -->
+    <section class="section-block" id="lab">
+      <div class="container">
+        <div class="manual-section-header">
+          <h2 class="manual-section-title">Independent Builds, Experiments &amp; Community</h2>
+          <span class="manual-section-code">SECTION 02 // SOFTWARE &amp; GATHERINGS</span>
+        </div>
+
+        <div class="project-list">
+
+          <!-- 1. ZIPPYDATA.APP (FLAGSHIP LIVE PORTFOLIO PIECE — CLICKABLE SCREENSHOT & REFINED CTA) -->
+          <article class="project-sheet" id="project-zippydata">
+            <div class="project-sheet-info">
+              <div>
+                <div class="project-meta-line">
+                  <span class="tag-badge tag-live">Live Web App</span>
+                  <span>zippydata.app &bull; v0.2.1</span>
+                </div>
+                <h3 class="project-title">
+                  <a href="https://zippydata.app" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">Zippy Open Data Discovery</a>
+                </h3>
+                <div class="project-subtitle">Local-First Search Across North American Public Data Portals</div>
+
+                <a href="https://zippydata.app" target="_blank" rel="noopener" class="project-url-banner">
+                  <span>&#9679; zippydata.app</span>
+                  <span>&nearr;</span>
+                </a>
+
+                <p class="project-desc">
+                  Public open-data portals hold thousands of valuable datasets on health, housing, transit, and city services—but actually finding anything across them is usually slow and fragmented. <strong>Zippy</strong> is a fast, local-first discovery tool that runs entirely in your browser.
+                </p>
+
+                <ul class="project-notes-list">
+                  <li><strong>Zero-Spinner Local Search:</strong> Caches catalog metadata locally in your browser using <code>IndexedDB</code> (<code>Dexie.js</code>), so filtering by domain, category clouds, tags, and date sliders happens instantaneously.</li>
+                  <li><strong>Cross-Portal Coverage:</strong> Search across the U.S. CDC, HHS, New York State, NYC, Chicago, Los Angeles, Seattle, Austin, Connecticut, and Washington State in one place.</li>
+                  <li><strong>Personal Asset Deck:</strong> Bookmark datasets into your own Asset Deck and package your findings directly in the browser for offline analysis.</li>
+                </ul>
+
+                <div class="spec-pills">
+                  <span class="spec-pill">IndexedDB / Dexie.js</span>
+                  <span class="spec-pill">Socrata Open Data APIs</span>
+                  <span class="spec-pill">Local-First Architecture</span>
+                  <span class="spec-pill">In-Browser Packaging</span>
+                </div>
+              </div>
+
+              <div>
+                <a href="https://zippydata.app" target="_blank" rel="noopener" class="project-link-btn-prominent">
+                  Open zippydata.app &nearr;
+                </a>
+              </div>
+            </div>
+
+            <div class="project-visual-stage">
+              <a href="https://zippydata.app" target="_blank" rel="noopener" class="screenshot-frame" title="Open zippydata.app in a new tab">
+                <img src="img/v2/zippydata.jpg" alt="Screenshot of Zippy Open Data Discovery (zippydata.app) showing domain filters, National Center for Health Statistics category cloud, COVID-19 tag cloud, and dataset cards" />
+                <span class="screenshot-launch-pill">zippydata.app &nearr;</span>
+              </a>
+              <div class="screenshot-caption">
+                <span>FIG. 2.1 &mdash; ZIPPY OPEN DATA DISCOVERY (CLICK TO OPEN LIVE SITE)</span>
+                <span>1,541+ CATALOG ASSETS</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. HALLUCIWEB 99 (REAL WINDOWS 98 GAMEPLAY SCREENSHOT + ALL CORE FEATURES) -->
+          <article class="project-sheet" id="project-halluciweb">
+            <div class="project-sheet-info">
+              <div>
+                <div class="project-meta-line">
+                  <span class="tag-badge tag-beta">Playable Beta</span>
+                  <span>Generative Y2K Mystery Game</span>
+                </div>
+                <h3 class="project-title">Halluciweb 99</h3>
+                <div class="project-subtitle">A Haunted 1999 Windows 98 Desktop Where <code>Retronet Navigator</code> Dynamically Generates an Infinite, Plot-Driven Web</div>
+
+                <p class="project-desc">
+                  What started as a concept is now a playable beta game set inside an authentic <strong>Windows 98 desktop</strong> on the eve of Y2K. Behind the scenes, multi-agent AI orchestrators quietly run the entire world—using personalized player context to drive the overarching mystery, the characters, and a living 1998 internet that continuously evolves alongside the player.
+                </p>
+
+                <ul class="project-notes-list">
+                  <li><strong>Infinite, Plot-Driven Browsing in <code>Retronet Navigator</code>:</strong> Open the simulated ’98 web browser and click any link—or type any URL—and the engine dynamically generates real, plot-driven GeoCities-style web pages (<code>worldsend.geocities.com</code>) and working hyperlinks on the fly, branching infinitely deeper into the story.</li>
+                  <li><strong>Send a Custom-Seeded Game Link to a Friend:</strong> A friend who knows you can write a short custom bio or context on your behalf and embed it directly into a shareable game link—so when you boot up the desktop, the plot points, <code>notepad.exe</code> clues, and characters are tailored to your real life and continuously evolve with your choices.</li>
+                  <li><strong>Live Multi-Agent AI Orchestration:</strong> Background orchestrators dynamically control desktop wallpapers, <code>securityCam.exe</code> feeds, unsettling Y2K glitches, and live <code>aim.exe</code> conversations (<code>Chat with LuLu99</code>) that react in real time to what you investigate.</li>
+                </ul>
+
+                <div class="spec-pills">
+                  <span class="spec-pill">Infinite Generative ’98 Web</span>
+                  <span class="spec-pill">Custom Friend-Bio Game Links</span>
+                  <span class="spec-pill">AI Narrative Orchestrators</span>
+                  <span class="spec-pill">Retronet &amp; Live AIM</span>
+                </div>
+              </div>
+
+              <div>
+                <span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted);">
+                  STATUS: PRIVATE PLAYABLE BETA
+                </span>
+              </div>
+            </div>
+
+            <div class="project-visual-stage">
+              <div class="screenshot-frame">
+                <img src="img/v2/halluciweb-99-gameplay.jpg" alt="Actual gameplay screenshot of Halluciweb 99 showing a Windows 98 desktop with Retronet Navigator, AIM chat with LuLu99, securityCam.exe, and notepad.exe" />
+              </div>
+              <div class="screenshot-caption">
+                <span>FIG. 2.2 &mdash; HALLUCIWEB 99 BETA (RETRONET NAVIGATOR, AIM.EXE &amp; NOTEPAD CLUES)</span>
+                <span>WINDOWS 98 ENGINE</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. RAMBLE & FLOW (FULL-WIDTH CONCEPT DESCRIPTION — NO RIGHT-HAND BOX) -->
+          <article class="project-sheet project-sheet-full" id="project-ramble">
+            <div class="project-sheet-info">
+              <div>
+                <div class="project-meta-line">
+                  <span class="tag-badge tag-tool">Working AI Tool</span>
+                  <span>Voice-to-Canvas Workspace</span>
+                </div>
+                <h3 class="project-title">Ramble &amp; Flow</h3>
+                <div class="project-subtitle">Turn Stream-of-Consciousness Voice Notes into an Infinite Node Canvas</div>
+
+                <p class="project-desc" style="max-width: 82ch;">
+                  My best ideas rarely start neatly organized—they start by talking things through out loud. <strong>Ramble &amp; Flow</strong> is a spatial workspace built for the way messy human thinking actually turns into structured work: you record and transcribe raw stream-of-consciousness voice notes directly in the app, choose one or more rambles as your grounded starting point, and route them across an <strong>infinite node-based canvas</strong>.
+                </p>
+
+                <ul class="project-notes-list" style="max-width: 82ch;">
+                  <li><strong>Grounded in Your Own Voice:</strong> Instead of staring at a blank prompt box, you select specific recorded rambles to serve as the grounded context anchor for downstream AI nodes—branching out to organize thoughts, draft summaries, explore counter-arguments, or generate companion visuals.</li>
+                  <li><strong>Spatial Node-Graph Thinking:</strong> Chain nodes together on an infinite 2D canvas so you can see exactly how a raw spoken idea evolves into outlines, specs, and visual assets without losing the original thread.</li>
+                  <li><strong>Portable <code>.zip</code> Project Bundles:</strong> Export the entire canvas—every transcribed markdown note, node connection, and generated image—into a single self-contained <code>.zip</code> file that you or a collaborator can reopen in the tool with one click to pick up right where you left off.</li>
+                </ul>
+
+                <div class="spec-pills" style="margin-bottom: 0;">
+                  <span class="spec-pill">In-App Voice Transcription</span>
+                  <span class="spec-pill">Infinite Node Canvas</span>
+                  <span class="spec-pill">Grounded AI Routing</span>
+                  <span class="spec-pill">One-Click .ZIP Project Sharing</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. CRAFT NIGHT (COMMUNITY, NEIGHBORS & MAKING THINGS TOGETHER) -->
+          <article class="project-sheet" id="project-craftnight">
+            <div class="project-sheet-info">
+              <div>
+                <div class="project-meta-line">
+                  <span class="tag-badge tag-live">Community Gathering</span>
+                  <span>Build &bull; Learn &bull; Share</span>
+                </div>
+                <h3 class="project-title">Craft Night</h3>
+                <div class="project-subtitle">Bringing Friends &amp; Family Around the Same Table to Make Things</div>
+
+                <p class="project-desc">
+                  After spending all day working in the cloud, there’s nothing better than getting people together in the same room. <strong>Craft Night</strong> is a recurring neighborhood and family gathering Lucy and I started so people of all ages have a relaxed excuse to sit around a table, work on a project, and learn from each other.
+                </p>
+
+                <ul class="project-notes-list">
+                  <li><strong>Every Kind of Making:</strong> On any given night, the table has watercolors, scrapbooking, and LEGO castles right alongside 3D printing, soldering irons, acoustic guitars, and side-project code.</li>
+                  <li><strong>Low Pressure, High Connection:</strong> No agenda or lectures—just sharing what you’re working on, trading tools, and helping friends finally start that project they’ve been putting off.</li>
+                </ul>
+
+                <div class="spec-pills">
+                  <span class="spec-pill">Community Organizing</span>
+                  <span class="spec-pill">Arts, Crafts &amp; Tech</span>
+                  <span class="spec-pill">All Ages &amp; Skill Levels</span>
+                </div>
+              </div>
+
+              <div>
+                <a href="projects/craft-night/index.html" class="project-link-btn">
+                  Visit the Craft Night Page &rarr;
+                </a>
+              </div>
+            </div>
+
+            <div class="project-visual-stage" style="align-items: center;">
+              <div class="screenshot-frame" style="max-width: 310px; background: #040c10;">
+                <img src="img/v2/craft-night-poster.png" alt="Craft Night: Build, Learn, Share illustrated poster" />
+              </div>
+              <div class="screenshot-caption" style="width: 100%;">
+                <span>FIG. 2.4 &mdash; CRAFT NIGHT COMMUNITY GATHERING</span>
+                <span>MONTHLY POTLUCK &amp; MAKER NIGHT</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PUBLIC SECTOR & STATEWIDE SYSTEMS (SCSC DASHBOARD FEATURED AT TOP)
+         =================================================================== -->
+    <section class="section-block" id="public-systems">
+      <div class="container">
+        <div class="manual-section-header">
+          <h2 class="manual-section-title">Statewide Systems Serving Georgia</h2>
+          <span class="manual-section-code">SECTION 03 // PUBLIC-SECTOR ARCHITECTURE</span>
+        </div>
+
+        <!-- TOP FEATURED STATEWIDE DASHBOARD: SCSC ACCOUNTABILITY DASHBOARD -->
+        <article class="project-sheet" id="project-scsc" style="margin-bottom: 2.25rem;">
+          <div class="project-sheet-info">
+            <div>
+              <div class="project-meta-line">
+                <span class="tag-badge tag-live">State of Georgia &bull; GDAC</span>
+                <span>Statewide Education Analytics</span>
+              </div>
+              <h3 class="project-title">State Charter Schools Accountability Dashboard (SCSC)</h3>
+              <div class="project-subtitle">Comprehensive Academic, Financial &amp; Operational Performance Framework</div>
+
+              <p class="project-desc">
+                Designed and built for the <strong>State Charter Schools Commission of Georgia (SCSC)</strong> at the Georgia Data Analytics Center (GDAC), this interactive public platform gives families, school leaders, and policymakers a clear, unified view of charter school performance across the state.
+              </p>
+
+              <ul class="project-notes-list">
+                <li><strong>Multi-Year Renewal Tracking:</strong> Synthesizes six-year historical progress across Academic, Financial, and Operational standards so schools and citizens can immediately see progress toward charter renewal.</li>
+                <li><strong>Statewide &amp; School-Level Drilldowns:</strong> Combines interactive county attendance-zone mapping, grade-level enrollment trends, academic comparisons, and downloadable public datasets.</li>
+              </ul>
+
+              <div class="spec-pills">
+                <span class="spec-pill">Tableau Public Analytics</span>
+                <span class="spec-pill">Education Data Architecture</span>
+                <span class="spec-pill">GDAC / State of Georgia</span>
+              </div>
+            </div>
+
+            <div>
+              <a href="https://prod.insights.georgia.gov/views/StateCharterSchoolsCommission/DB-AllSchools?%3Aembed=y&%3Aiid=1&%3AisGuestRedirectFromVizportal=y" target="_blank" rel="noopener" class="project-link-btn">
+                View Live SCSC Dashboard &nearr;
+              </a>
+            </div>
+          </div>
+
+          <div class="project-visual-stage">
+            <a href="https://prod.insights.georgia.gov/views/StateCharterSchoolsCommission/DB-AllSchools?%3Aembed=y&%3Aiid=1&%3AisGuestRedirectFromVizportal=y" target="_blank" rel="noopener" class="screenshot-frame" title="Open the State Charter Schools Commission Accountability Dashboard">
+              <img src="img/v2/scsc-dashboard.jpg" alt="State Charter Schools Commission of Georgia Accountability Dashboard showing school summary, academic/financial/operations designations, historical renewal progress, and enrollment trends" />
+              <span class="screenshot-launch-pill">View Live Dashboard &nearr;</span>
+            </a>
+            <div class="screenshot-caption">
+              <span>FIG. 3.1 &mdash; STATE CHARTER SCHOOLS COMMISSION (SCSC) ACCOUNTABILITY DASHBOARD</span>
+              <span>GDAC // STATE OF GEORGIA</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ADDITIONAL STATEWIDE SYSTEMS -->
+        <div class="enterprise-grid">
+          <article class="gov-card">
+            <div style="border-bottom: 1px solid var(--hairline-dark); background: #0d0e10;">
+              <img src="img/v2/healthcare-workforce.jpg" alt="Georgia Healthcare Workforce Dashboard" style="width: 100%; height: 220px; object-fit: cover; object-position: top center; display: block;" />
+            </div>
+            <div class="gov-card-body">
+              <div class="project-meta-line">
+                <span class="tag-badge tag-live">State of Georgia</span>
+                <span>195,307+ Licensed Professionals Tracked</span>
+              </div>
+              <h3 class="project-title" style="font-size: 1.55rem;">Consolidated Healthcare Workforce Dashboard</h3>
+              <p class="project-desc" style="margin-top: 0.5rem;">
+                A consolidated view of Georgia’s licensed healthcare workforce across all 159 counties—built to help state leaders, hospitals, and educators understand demographic trends and regional clinical capacity.
+              </p>
+              <a href="https://gbpw.georgia.gov/data-reports/consolidated-healthcare-workforce-dashboard" target="_blank" rel="noopener" class="project-link-btn">
+                View Live Healthcare Dashboard &nearr;
+              </a>
+            </div>
+          </article>
+
+          <div class="compact-gov-list">
+            <a href="https://gbpw.georgia.gov/data-reports/gme-and-medical-school-dashboard" target="_blank" rel="noopener" class="compact-gov-item">
+              <h4>
+                <span>Graduate Medical Education (GME) Match Results</span>
+                <span style="color: var(--accent-ochre);">&nearr;</span>
+              </h4>
+              <p>Tracks residency match outcomes and medical school graduate retention across the State of Georgia to inform physician workforce planning.</p>
+            </a>
+
+            <a href="https://sol-key-ai.github.io/ref-md-csv/" target="_blank" rel="noopener" class="compact-gov-item">
+              <h4>
+                <span>Lightweight Data Documentation Framework (ref-md-csv)</span>
+                <span style="color: var(--accent-ochre);">&nearr;</span>
+              </h4>
+              <p>An open-source S3 template that pairs clean Markdown documentation with instant CSV schema previews so datasets are usable by everyone—not just SQL analysts.</p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         EXPERIENCE & PERSONAL BIO
+         =================================================================== -->
+    <section class="section-block" id="experience">
+      <div class="container">
+        <div class="manual-section-header">
+          <h2 class="manual-section-title">Experience &amp; A Bit About Me</h2>
+          <span class="manual-section-code">SECTION 04 // CAREER &amp; BIO</span>
+        </div>
+
+        <div class="career-grid">
+          <div>
+            <div class="timeline-row">
+              <div class="timeline-period">2022 &mdash; Present</div>
+              <div>
+                <div class="timeline-role">Data Architect</div>
+                <div class="timeline-org">Georgia Data Analytics Center &mdash; Governor’s Office of Planning and Budget</div>
+                <ul class="timeline-bullets">
+                  <li>Design and maintain automated cloud data pipelines on AWS (Glue, S3, Redshift, Lambda).</li>
+                  <li>Integrate cross-agency data spanning statewide healthcare, education, and finance.</li>
+                  <li>Lead data validation, metadata standards, and public analytics across Tableau, PowerBI, and QuickSight.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="timeline-row">
+              <div class="timeline-period">2010 &mdash; 2022</div>
+              <div>
+                <div class="timeline-role">Business Intelligence Architect</div>
+                <div class="timeline-org">Information Technology Services &mdash; University System of Georgia</div>
+                <ul class="timeline-bullets">
+                  <li>Architected enterprise data warehouse models and automated ETL processes across Georgia’s public universities.</li>
+                  <li>Maintained the system-wide Data Element Dictionary (DED) and mentored analytics teams.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="timeline-row">
+              <div class="timeline-period">2003 &mdash; 2010</div>
+              <div>
+                <div class="timeline-role">Programmer Analyst &amp; Early Technical Roles</div>
+                <div class="timeline-org">Board of Regents &amp; The University of Georgia</div>
+                <ul class="timeline-bullets">
+                  <li>Built enterprise reporting systems, SQL transformations, and foundational web applications.</li>
+                  <li>B.S. in Computer Science, University of Georgia (Presidential Scholar, 4.0 GPA).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <aside class="bio-note-card" id="about">
+            <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-ochre); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem;">
+              PERSONAL NOTE
+            </div>
+            <h3>Builder, Father &amp; Curious Generalist</h3>
+            <p>
+              I’ve spent the last twenty years helping large public organizations make sense of complicated data—which mostly means listening carefully, asking good questions, and building systems that hold up when people actually use them.
+            </p>
+            <p>
+              Truthfully, I’ve been hooked on using computers to make things since my first MS Paint drawing at age five on my dad’s office computer—from building Doom and Quake maps as a teenager and reading 400-page 3D Studio Max manuals cover-to-cover, to designing statewide cloud platforms today.
+            </p>
+            <p style="margin-bottom: 0;">
+              Outside of work, I’m a father, a gardener, and someone who cares a lot about <strong>clarity, kindness, and usefulness</strong>—whether I’m writing a data dictionary, mentoring a new analyst, or gathering friends around the table for Craft Night.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CONTACT
+         =================================================================== -->
+    <section class="section-block" id="contact" style="border-bottom: none;">
+      <div class="container">
+        <div class="bio-note-card" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem;">
+          <div style="max-width: 560px;">
+            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-ochre); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.35rem;">
+              GET IN TOUCH
+            </div>
+            <h2 class="manual-section-title" style="margin-bottom: 0.5rem;">Always Happy to Talk Shop</h2>
+            <p style="color: var(--text-putty); font-size: 0.95rem; margin: 0;">
+              Whether you want to compare notes on data architecture, check out <a href="https://zippydata.app" target="_blank" rel="noopener" style="color: var(--accent-ochre);">zippydata.app</a>, try the <strong>Halluciweb 99</strong> beta, or say hello—drop me a line anytime.
+            </p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <a href="mailto:sol.key@gmail.com?subject=Hello%20from%20solkey.ai" class="btn-manual-primary">
+              Email sol.key@gmail.com
+            </a>
+            <a href="https://www.linkedin.com/in/skey" target="_blank" rel="noopener" class="btn-manual-secondary">
+              LinkedIn &nearr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 Solomon Key &bull; Built with care in Georgia</div>
+      <div style="display: flex; gap: 1.25rem;">
+        <a href="https://zippydata.app" target="_blank" rel="noopener" style="color: var(--text-putty); text-decoration: none;">zippydata.app</a>
+        <a href="projects/craft-night/index.html" style="color: var(--text-putty); text-decoration: none;">Craft Night</a>
+        <a href="compare.html" style="color: var(--text-putty); text-decoration: none;">Compare Versions</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       SCRIPTS (SUBTLE 3D KEYHOLE + 1995 ANALOG PHOTO PINS & 3x5 INDEX CARD)
+       ===================================================================== -->
+  </div>
+<script src="js/vendor/three.r128.min.js"></script>
+<script src="js/keyhole-portal.js"></script>
+  <script src="js/site.js"></script>
 </body>
 </html>
